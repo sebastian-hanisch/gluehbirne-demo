@@ -230,9 +230,9 @@ with st.expander("📐 Mathematische Formulierung"):
 | $\mathrm{tok}_i$, $\mathrm{tal}_i$ | Marken- und Talentstand von Gefangenem $i$ |
 """
     )
-    st.markdown(r"""**Erhaltung.** Marken (und getrennt Talente) werden nur zwischen einem Gefangenen und dem Raum bewegt; mit $r_d \in \{0, 1\}$ Marken im Raum nach Tag $d$ gilt für alle $d$:""")
+    st.markdown(r"""**Erhaltung.** Marken (und getrennt Talente) werden nur zwischen einem Gefangenen und dem Raum bewegt. Bei Schalter anfangs aus (oder mit Rücksetzung) gilt mit $r_d \in \{0, 1\}$ Marken im Raum nach Tag $d$ für alle $d$:""")
     st.latex(r"\sum_{i=1}^{n} \mathrm{tok}_i + r_d = 0 .")
-    st.markdown(r"""Nicht-Zähler haben nie einen negativen Stand. Meldet der Kopf bei $\mathrm{tok}_1 = 0$ und $\mathrm{tal}_1 = 0$, sind alle Stände null, also hat jeder Nicht-Zähler seine Marke einmal abgelegt und war im Raum.""")
+    st.markdown(r"""**Warum die Meldung dann stimmt.** Nie negativ sind die Markenstände der Nicht-Zähler und alle Talentstände außer dem des Kopfes. Die Markenstände der übrigen Zähler beginnen negativ; ein Zähler gibt ein Talent aber erst ab, wenn sein Markenstand 0 ist, und danach wird dieser nicht mehr negativ. Meldet der Kopf bei $\mathrm{tok}_1 = 0$ und $\mathrm{tal}_1 = 0$, hat er alle Talente: Jeder andere Zähler hat seines abgegeben (und war damit im Raum), also sind alle Markenstände mindestens 0. Ihre Summe ist nach der Erhaltung höchstens 0, also sind alle 0, und jeder Nicht-Zähler hat seine Marke abgelegt und war im Raum. Mit einem Zähler entfällt der Teil über die Talente.""")
     st.markdown(r"""**Standardprotokoll (bekannt).** Je Marke wartet man auf einen Halter, solange der Schalter aus ist ($i$ Halter: im Mittel $n/i$ Tage), und auf den Zähler, solange er an ist ($n$ Tage):""")
     st.latex(r"\mathbb{E}[T] = \sum_{i=1}^{n-1} \left( \frac{n}{i} + n \right) = n H_{n-1} + n(n-1) .")
     st.markdown(r"""**Untergrenze durch das Sammelproblem.** Bis alle Gefangenen einmal im Raum waren, vergehen im Mittel (bekannt)""")
@@ -247,9 +247,9 @@ with st.expander("📐 Mathematische Formulierung"):
     st.markdown(f"Die erste Markenphase dauert ${_tex(C.PHASE_A)}\\,E_M$ Tage, die erste Talentphase ${_tex(C.PHASE_B)}\\,E_T$ Tage, "
                 f"danach wechseln Phasen der Länge ${_tex(C.PHASE_R)}\\,n$ ab (aufgerundet auf ganze Tage).")
     st.markdown(
-        """**Literatur.** Vladan Majerech, „100 prisoners and a lightbulb – looking back“ (Manuskript auf der Seite des Autors, selbst gelesen; laut Zusammenfassung lagen veröffentlichte Lösungen für 100 Gefangene
-über 3850 Besuchen im Mittel und seine eigenen unter 3390; beschreibt Schneeball-Vorphase, mehrere Zähler und Talente). Dehaye, Ford, Segerman, „One hundred prisoners and a lightbulb“, The Mathematical Intelligencer (DOI 10.1007/BF02984862;
-nur Titel und Autoren bestätigt, Jahr in den Quellen uneinheitlich, Inhalt nicht selbst gelesen)."""
+        """**Literatur.** Vladan Majerech, „100 prisoners and a lightbulb – looking back“, [arXiv 2208.00771](https://arxiv.org/abs/2208.00771), 2022 (nach seinen Angaben lagen Lösungen in veröffentlichten Arbeiten für 100 Gefangene
+über 3850 Besuchen im Mittel und seine eigenen unter 3390, bei bekannter Tagesnummer; beschreibt Schneeball-Vorphase, mehrere Zähler und Talente). Dehaye, Ford, Segerman, „One hundred prisoners and a lightbulb“, The Mathematical Intelligencer 25(4), 2003, 53–61
+(DOI 10.1007/BF02984862; zitiert nach Majerech, selbst nicht gelesen)."""
     )
 
 st.markdown("---")

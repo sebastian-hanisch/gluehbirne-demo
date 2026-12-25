@@ -52,6 +52,26 @@ def test_conservation_and_sign_invariants_hold_on_every_day(n, t, marks, reset, 
             assert all(v >= 0 for v in tal[1:]), "nur der Kopf darf einen negativen Talentstand haben"
 
 
+def test_released_counters_stay_non_negative_and_all_counts_are_zero_at_the_declaration():
+    """App-Text zur Sicherheit: ein Zähler, der sein Talent abgegeben hat, hat nie mehr einen negativen Markenstand; bei der Meldung sind alle Stände 0."""
+    rng = np.random.default_rng(7)
+    declared = 0
+    negative_seen = False
+    for n, t in ((4, 2), (6, 3), (9, 3), (12, 4)):
+        p = PR.Protocol(n, t, reset=True)
+        for seq in _sequences(n, rng, 10, 1500):
+            released = set()
+            for day, who, tok, tal, light, phase in _step_all(p, seq, False):
+                released |= {j for j in range(1, p.t_eff) if tal[j] == 0}
+                negative_seen |= any(v < 0 for v in tok[1:p.t_eff])
+                assert all(tok[j] >= 0 for j in released), (n, t, day, tok, tal)
+                if PR.declares(who, tok[who], tal[who]):
+                    assert not any(tok) and not any(tal), (n, t, day, tok, tal)
+                    declared += 1
+                    break
+    assert declared > 0 and negative_seen
+
+
 def test_phantom_token_breaks_the_invariant_exactly_by_one_for_the_naive_protocol():
     """Zweig-Test: naives Protokoll, Schalter anfangs an: die Erhaltung gilt nur bis auf die eine Phantom-Marke."""
     p = PR.Protocol(6, 1)

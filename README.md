@@ -42,7 +42,7 @@ Alle Zahlen: feste Zufalls-Seeds, Läufe wie genannt; `tests/test_claims.py` rec
 | Was kosten die doppelten Marken? | Bei n = 6: 82,85 Tage (Schalter anfangs aus) und 76,85 (an) gegen 43,70 für das Standardprotokoll, das **1,90-fache** bzw. **1,76-fache**. Über n = 2 bis 6 liegt das Verhältnis zwischen 1,50 und 2,00. |
 | Und die Rücksetzung? | Nichts: Die Läufe sind für Schalter an und aus Tag für Tag gleich; die exakte Dauer ist n·H(n−1) + n(n−1) (n = 2 bis 6). |
 
-**Einordnung gegen die Literatur** (nur laut Zusammenfassung des Manuskripts von Majerech, selbst gelesen): veröffentlichte Lösungen lagen für 100 Gefangene bei über 3850 Besuchen im Mittel, die besten Forenlösungen um 3500, seine eigene unter 3390. Die 3.646 Tage hier liegen in derselben Größenordnung; ein Vergleich im Einzelnen (Annahmen zum Tageszähler, Aufbau der Phasen) ist nicht erfolgt. Abstimmung der Phasenfaktoren (Vormessung E3b, `teamraetsel-planung/vormessung/`): bei n = 100, t = 10 liegen die gewählten Faktoren auf frischen Läufen bei 3.585 ± 33 Tagen, die beste Gitterzelle bei 3.610 ± 33.
+**Einordnung gegen die Literatur** (Majerech, *100 prisoners and a lightbulb – looking back*, [arXiv 2208.00771](https://arxiv.org/abs/2208.00771); sein eigener Wert ist ein Simulationsmittel bei bekannter Tagesnummer, den Quelltext dazu hat er nach eigenen Angaben nicht mehr): veröffentlichte Lösungen lagen für 100 Gefangene bei über 3850 Besuchen im Mittel, die besten Forenlösungen um 3500, seine eigene unter 3390. Die 3.646 Tage hier liegen in derselben Größenordnung; seine beste Strategie nutzt zusätzlich Schneeball-Vorphasen und mitzählende Beobachter, die diese Demo nicht baut; ein Vergleich im Einzelnen (Aufbau der Phasen) ist nicht erfolgt. Abstimmung der Phasenfaktoren (Vormessung E3b, `teamraetsel-planung/vormessung/`): bei n = 100, t = 10 liegen die gewählten Faktoren auf frischen Läufen bei 3.585 ± 33 Tagen, die beste Gitterzelle bei 3.610 ± 33.
 
 ## Ehrliche Grenzen
 
@@ -59,7 +59,7 @@ Alle Zahlen: feste Zufalls-Seeds, Läufe wie genannt; `tests/test_claims.py` rec
 - **Kern:** Regeln einzeln gegen Handrechnung (n = 2, n = 3, n = 4 mit zwei Zählern, Phasengrenzen), skalare gegen vektorisierte Simulation Lauf für Lauf, zweite Fassung der Regeln im Test, Randfälle (n = 2, t an der Grenze n // 2, Phasengrenzen inklusive, Regler an den Grenzen).
 - **Orakel:** `tests/test_oracle_gluehbirne.py`: Formel gegen unabhängige Markov-Kette und Bruchrechnung, Weiterschieben über alle Zustände gegen die Simulation, Sammelproblem, exakte Fehlerwahrscheinlichkeit, kürzestes Gegenbeispiel, Breitensuche über alle Besuchsfolgen.
 - **Eigenschaften:** Erhaltung und Vorzeichen der Stände an jedem Tag für gleichverteilte und bösartige Besuchsfolgen; keine falsche Meldung für die sicheren Varianten; das naive Protokoll scheitert nachweislich (Zweig-Test).
-- **Messungen:** `tests/test_claims.py` rechnet jede Zahl dieses READMEs nach.
+- **Messungen:** `tests/test_claims.py` rechnet die Messreihen und exakten Werte dieser README nach. Die Zahlen aus der Literatur sind nicht nachgerechnet; die zwei Werte der Phasenabstimmung (3.585 und 3.610) prüft der Test nur gegen die Ausgabedatei der Vormessung, die nicht in diesem Repo liegt (in der CI übersprungen).
 - **Oberfläche:** AppTest-Rauchtest, Eckfälle, Permalink, Experimente nach Klick, PDF; Layout und Footer.
 
 ## Dateistruktur

@@ -1,9 +1,10 @@
 """Regeln der Zähler-Protokolle (Marken und Talente), jede Regel eine eigene reine Funktion (DEMO-PLAYBOOK §1b).
 
 Modell. Jeder Gefangene führt einen ganzzahligen Stand `tok` (Marken) und `tal` (Talente). Der Schalter trägt je nach Phase eine Marke oder ein Talent (an) oder nichts (aus).
-Die Summe aller Stände plus der Inhalt des Raums ist erhaltene Größe: jeder Schritt gibt einem Gefangenen genau so viel, wie er dem Raum nimmt. Nur Zähler (Anfangsstand
-negativ) können einen negativen Stand haben. Der Kopf-Zähler (Gefangener 0) meldet, wenn sein Stand an Marken und Talenten null ist; dann sind, wegen der Erhaltung und weil
-alle anderen Stände nie negativ sind, alle Stände null: jeder Gefangene hat seine Marke einmal im Raum abgegeben und war damit im Raum.
+Die Summe aller Stände plus der Inhalt des Raums ist erhaltene Größe: jeder Schritt gibt einem Gefangenen genau so viel, wie er dem Raum nimmt. Negativ werden können nur die
+Markenstände der Zähler und der Talentstand des Kopf-Zählers. Der Kopf (Gefangener 0) meldet, wenn sein Stand an Marken und Talenten null ist. Dann hat (bei Schalter anfangs aus
+oder mit Rücksetzung) jeder andere Zähler sein Talent abgegeben; das tut er nur bei Markenstand 0, und danach wird dieser nicht mehr negativ. Also sind alle Markenstände mindestens 0,
+ihre Summe höchstens 0, mithin alle 0: jeder Nicht-Zähler hat seine Marke abgelegt und jeder Gefangene war im Raum.
 
 Phasen (nur bei mehr als einem Zähler): Marken-, Talentphase, danach abwechselnd. In einer Markenphase bedeutet „an“: eine Marke liegt im Raum, in einer Talentphase: ein Talent.
 Am ersten Tag einer neuen Phase sammelt der Besucher einen liegengebliebenen Rest der Vorphase ein (Erhaltung), bevor er nach den Regeln der neuen Phase handelt.

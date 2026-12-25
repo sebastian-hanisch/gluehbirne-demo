@@ -1,4 +1,4 @@
-"""Jede Zahl der README wird hier nachgerechnet (DEMO-PLAYBOOK §4, §11a): die Messreihen aus glb_measure (feste Seeds), die exakten Werte aus glb_exact, die Formeln aus glb_protocol.
+"""Die Messreihen und exakten Werte der README werden hier nachgerechnet (DEMO-PLAYBOOK §4, §11a): die Messreihen aus glb_measure (feste Seeds), die exakten Werte aus glb_exact, die Formeln aus glb_protocol.
 
 Zahlen aus der Literatur (Majerech: 3850, 3500, 3390) stehen als Konstanten unten und sind nur an den Wortlaut der README gebunden; sie sind keine Messung dieser Demo."""
 
