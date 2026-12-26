@@ -68,6 +68,19 @@ Weiter unten: die Zeitachse eines Laufs, drei **🔬 Experimente**, **🚧 Wo di
 """
 )
 
+# erklaerseite:einfach:start (erzeugt von tools/set_demo_explainer.py (Website-Repo) aus tools/content/explainers/gluehbirne-erklaert.json, nicht von Hand ändern)
+with st.expander("💬 In einfachen Worten"):
+    st.markdown(
+        """
+Gefangene können sich nur über eine Lampe in einem Besucherraum etwas mitteilen. Irgendwann soll jemand **sicher** sagen, dass alle schon dort waren. Der Plan: Alle außer einer Zählerin legen ihre gedachte Marke ab, indem sie die Lampe einschalten; die Zählerin schaltet sie aus und zählt. Hat sie alle Marken, waren alle da.
+
+Das ist sicher, aber langsam, weil jede Marke einzeln auf die Zählerin warten muss. Mehrere Zähler beschleunigen das bei großen Gruppen, brauchen aber die Tagesnummer. Brennt die Lampe anfangs, zählt die einfache Regel eine Marke zu viel. Alles ist eine Rechenaufgabe, keine Aussage über Menschen.
+
+[Ausführlich und verständlich erklärt, mit Fachteil](https://sebastianhanisch.net/gluehbirne-erklaert.html)
+        """
+    )
+# erklaerseite:einfach:end
+
 with st.expander("So funktioniert das Protokoll", expanded=True):
     st.markdown(
         """
@@ -217,6 +230,24 @@ st.markdown(
 st.markdown("---")
 
 with st.expander("📐 Mathematische Formulierung"):
+    # erklaerseite:lesehilfe:start (erzeugt von tools/set_demo_explainer.py (Website-Repo) aus tools/content/explainers/gluehbirne-erklaert.json, nicht von Hand ändern)
+    st.markdown(
+        r"""
+**Lesehilfe.** Gegeben sind $n$ Gefangene und ein Schalter mit zwei Zuständen; jeden Tag kommt ein zufälliger Besucher. Gesucht ist ein Protokoll, dessen Meldung „alle waren da“ nie falsch ist und im Mittel früh fällt.
+
+| Symbol | Bedeutung |
+|---|---|
+| $n$ | Zahl der Gefangenen |
+| $t$ | Zahl der Zähler |
+| $L_d$ | Schalter nach Tag $d$ (1 = an) |
+| $r_d$ | Marken, die nach Tag $d$ im Raum liegen (0 oder 1) |
+| $H_m$ | harmonische Zahl $1 + 1/2 + \dots + 1/m$ |
+| $T$ | Tag der Meldung |
+
+[Schritt für Schritt erklärt, mit Herleitung und Literatur](https://sebastianhanisch.net/gluehbirne-erklaert.html#fachleute)
+        """
+    )
+    # erklaerseite:lesehilfe:end
     st.markdown("**Gegeben und gesucht.** Gegeben sind n Gefangene und ein Schalter $L_d \\in \\{0, 1\\}$. An Tag $d$ kommt ein gleichverteilter, unabhängiger Besucher $X_d \\in \\{1, \\dots, n\\}$, sieht $L_{d-1}$ und setzt $L_d$. Gesucht ist ein Protokoll, "
                 "dessen Meldung nie falsch ist, mit kleiner erwarteter Zeit $T$ bis zur Meldung.")
     st.markdown(
